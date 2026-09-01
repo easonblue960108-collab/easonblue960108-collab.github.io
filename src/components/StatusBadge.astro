@@ -1,0 +1,12 @@
+---
+interface Props {
+  variant: 'ACTIVE' | 'EXPERIMENTAL' | 'MAINTENANCE' | 'ARCHIVED';
+}
+
+const { variant } = Astro.props;
+---
+
+<span class:list={['status-badge', `status-badge--${variant.toLowerCase()}`]}>
+  <span class="status-badge__marker" aria-hidden="true"></span>
+  {variant}
+</span>

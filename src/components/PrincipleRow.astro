@@ -1,0 +1,15 @@
+---
+interface Props {
+  number: string;
+  principle: string;
+  explanation: string;
+}
+
+const { number, principle, explanation } = Astro.props;
+---
+
+<article class="principle-row">
+  <span class="principle-row__number" aria-hidden="true">{number}</span>
+  <h3>{principle}</h3>
+  <p>{explanation}</p>
+</article>

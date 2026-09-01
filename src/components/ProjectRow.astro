@@ -1,0 +1,40 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  name: string;
+  description: string;
+  status: 'ACTIVE' | 'EXPERIMENTAL' | 'MAINTENANCE' | 'ARCHIVED';
+  tags: string[];
+  repositoryHref: string;
+  learnMoreHref: string;
+}
+
+const {
+  name,
+  description,
+  status,
+  tags,
+  repositoryHref,
+  learnMoreHref,
+} = Astro.props;
+---
+
+<article class="project-row">
+  <div class="project-row__summary">
+    <div class="project-row__heading">
+      <h3>{name}</h3>
+      <StatusBadge variant={status} />
+    </div>
+    <p>{description}</p>
+    <ul class="tag-list" aria-label="技術標籤">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+  <div class="project-row__links" aria-label={`${name} 連結`}>
+    <a href={repositoryHref}>Repository <span aria-hidden="true">↗</span></a>
+    <a href={learnMoreHref}>
+      Learn More <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

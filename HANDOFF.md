@@ -12,15 +12,19 @@ Build a clean personal developer website using the approved `H — Engineer's Wo
 
 ## Current Phase
 
-`Astro foundation implemented — pending Human Acceptance`
+`H Design System implemented — pending Human Acceptance`
 
-## Astro Foundation Candidate
+## H Design System Candidate
 
-- Environment: Node `v24.18.1`, npm `11.16.0`, Astro `7.2.10` installed locally with npm.
-- Build: `npm run build` passed; static homepage generated at `dist/index.html`.
-- Site configuration: `https://easonblue960108-collab.github.io`; no `base` path.
-- Changed-file scope: `.gitignore`, `HANDOFF.md`, `astro.config.mjs`, `package-lock.json`, `package.json`, `src/pages/index.astro`, `src/styles/global.css`, `tsconfig.json`.
-- Deployment: not configured or performed.
+- Starting baseline: `main` at `d11406aae13b865421fb1b80366ae0cfdf031fad`; working tree was clean and staging was empty.
+- Document language: `zh-TW`.
+- Visual foundation: dark navy-black palette, system and monospace typography, restrained cyan accent, compact radii, understated borders, responsive layout tokens, subtle engineering grid, and localized static glow.
+- Reusable primitives: `SectionHeader`, `StatusBadge`, `ProjectRow`, `PrincipleRow`, and decorative `GitBranch`.
+- Preview: `src/pages/index.astro` is a bounded design-system preview with explicitly temporary data; it is not the final homepage.
+- Motion: restrained transitions, one-time Git branch reveal, and `prefers-reduced-motion` support.
+- Validation: `npm run build` passed; responsive browser checks at 375, 430, 768, 1024, and 1440 px found no horizontal overflow; desktop and mobile render evidence inspected; keyboard focus visible; browser console had no warnings or errors.
+- Changed-file scope: `HANDOFF.md`, `src/pages/index.astro`, `src/styles/global.css`, and `src/components/*`.
+- Deployment: NOT configured or performed.
 
 ## Website Identity
 
@@ -49,18 +53,16 @@ Avoid résumé-template or SaaS landing-page appearance, neon cyberpunk, excessi
 
 ## Technical Direction
 
-Implemented in the current foundation candidate, pending Human Acceptance:
-
 - Astro static site
 - native CSS
 - no React / Next.js / Tailwind unless future repository evidence and explicit authority justify them
+- no backend
 
 Still subject to future implementation authority:
 
 - minimal JavaScript, if needed
 - GitHub Pages deployment
 - GitHub Actions
-- no backend
 
 ## Development Rules
 
@@ -77,7 +79,8 @@ Follow canonical KC. Additionally:
 ## Current Git Baseline
 
 - Branch: `main`
-- HEAD: `63bf09100da77ff72986902b733f94ea7c8c1b62`
+- HEAD: `d11406aae13b865421fb1b80366ae0cfdf031fad`
+- Expected implementation state: bounded unstaged H Design System changes; staging remains empty.
 
 ## Human Acceptance
 
@@ -85,6 +88,6 @@ Follow canonical KC. Additionally:
 
 ## Next Bounded Task
 
-`H Design System`
+`Homepage Implementation`
 
 Do not begin it automatically.

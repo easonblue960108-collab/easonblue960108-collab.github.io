@@ -1,0 +1,16 @@
+---
+interface Props {
+  branch?: string;
+  state?: string;
+  reveal?: boolean;
+}
+
+const { branch = 'main', state = 'building', reveal = true } = Astro.props;
+---
+
+<div class:list={['git-branch', { 'git-branch--reveal': reveal }]} aria-hidden="true">
+  <span class="git-branch__name">{branch}</span>
+  <span class="git-branch__line"></span>
+  <span class="git-branch__node"></span>
+  <span class="git-branch__state">{state}</span>
+</div>

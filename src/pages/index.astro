@@ -1,18 +1,123 @@
 ---
+import GitBranch from '../components/GitBranch.astro';
+import PrincipleRow from '../components/PrincipleRow.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import StatusBadge from '../components/StatusBadge.astro';
 import '../styles/global.css';
+
+const colors = [
+  { name: 'BACKGROUND', value: 'var(--color-bg)' },
+  { name: 'SURFACE', value: 'var(--color-surface-raised)' },
+  { name: 'TEXT', value: 'var(--color-text)' },
+  { name: 'ACCENT', value: 'var(--color-accent)' },
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Personal Developer Site</title>
+    <meta
+      name="description"
+      content="H — Engineer's Workbench / Open Source Lab 設計系統預覽。"
+    />
+    <title>H Design System Preview</title>
   </head>
   <body>
     <main>
-      <h1>Personal Developer Site</h1>
-      <p>Site foundation is being prepared.</p>
+      <header class="preview-intro">
+        <p class="preview-kicker">H / Design System Preview</p>
+        <h1>Engineer’s Workbench</h1>
+        <p class="preview-lede">
+          安靜、技術導向且以內容為核心的視覺基礎。此頁僅用於檢視設計語言，不是正式首頁。
+        </p>
+        <GitBranch />
+      </header>
+
+      <section aria-labelledby="foundation-title">
+        <SectionHeader number="01" title="Visual Foundation" id="foundation-title" />
+        <span class="preview-label">TEMPORARY / DESIGN-SYSTEM EVALUATION ONLY</span>
+
+        <div class="token-grid" aria-label="顏色 tokens 預覽">
+          {colors.map((color) => (
+            <div class="token-swatch">
+              <div
+                class="token-swatch__color"
+                style={`--swatch-color: ${color.value}`}
+                aria-hidden="true"
+              ></div>
+              <span class="token-swatch__name">{color.name}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="type-samples">
+          <div class="type-sample">
+            <span class="type-sample__meta">SYSTEM UI / DISPLAY</span>
+            <p class="type-sample__display">為工程工作留下清楚的脈絡。</p>
+            <p class="type-sample__body">
+              正文使用系統字體，維持跨平台可讀性；欄寬與節奏適合較長的技術說明。
+            </p>
+          </div>
+          <div class="type-sample">
+            <span class="type-sample__meta">UI MONOSPACE / METADATA</span>
+            <p class="type-sample__mono">main / build / inspect / iterate</p>
+            <p class="preview-note">技術標記使用 monospace，但不模擬完整終端機。</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <SectionHeader number="02" title="Repository Primitives" id="projects-title" />
+        <div class="badge-preview" aria-label="狀態樣式預覽">
+          <StatusBadge variant="ACTIVE" />
+          <StatusBadge variant="EXPERIMENTAL" />
+          <StatusBadge variant="MAINTENANCE" />
+          <StatusBadge variant="ARCHIVED" />
+        </div>
+
+        <div class="project-list">
+          <ProjectRow
+            name="DESIGN-SYSTEM-PREVIEW"
+            description="暫時性的工程紀錄，用於檢查 ProjectRow 的資訊階層、換行與互動；不代表真實專案狀態。"
+            status="EXPERIMENTAL"
+            tags={['Astro', 'Native CSS', 'Preview data']}
+            repositoryHref="#preview-boundary"
+            learnMoreHref="#preview-boundary"
+          />
+        </div>
+      </section>
+
+      <section aria-labelledby="principles-title">
+        <SectionHeader number="03" title="Principle Rows" id="principles-title" />
+        <div class="principle-list">
+          <PrincipleRow
+            number="01"
+            principle="PRINCIPLE PREVIEW A"
+            explanation="暫時說明文字，用於驗證桌面三欄與行動版堆疊；不是已發布的個人主張。"
+          />
+          <PrincipleRow
+            number="02"
+            principle="PRINCIPLE PREVIEW B"
+            explanation="以 divider 和留白建立層級，不使用浮動卡片或大型陰影。"
+          />
+        </div>
+      </section>
+
+      <section id="preview-boundary" aria-labelledby="interaction-title">
+        <SectionHeader number="04" title="Interaction & Branch" id="interaction-title" />
+        <div class="interaction-preview">
+          <div class="action-group" aria-label="連結樣式預覽">
+            <a class="action-link" href="#foundation-title">
+              Primary Link <span class="link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="action-link action-link--quiet" href="#projects-title">Quiet Link</a>
+          </div>
+          <GitBranch branch="preview" state="static metadata" reveal={false} />
+        </div>
+      </section>
     </main>
   </body>
 </html>
