@@ -12,7 +12,15 @@ Build a clean personal developer website using the approved `H — Engineer's Wo
 
 ## Current Phase
 
-`project foundation`
+`Astro foundation implemented — pending Human Acceptance`
+
+## Astro Foundation Candidate
+
+- Environment: Node `v24.18.1`, npm `11.16.0`, Astro `7.2.10` installed locally with npm.
+- Build: `npm run build` passed; static homepage generated at `dist/index.html`.
+- Site configuration: `https://easonblue960108-collab.github.io`; no `base` path.
+- Changed-file scope: `.gitignore`, `HANDOFF.md`, `astro.config.mjs`, `package-lock.json`, `package.json`, `src/pages/index.astro`, `src/styles/global.css`, `tsconfig.json`.
+- Deployment: not configured or performed.
 
 ## Website Identity
 
@@ -39,19 +47,20 @@ Unknown personal information must not be invented.
 
 Avoid résumé-template or SaaS landing-page appearance, neon cyberpunk, excessive animation, heavy gradients, fake metrics, skill percentages, giant rounded-card UI, and full-screen terminal gimmicks.
 
-## Planned Technical Direction
+## Technical Direction
 
-Subject to future implementation authority:
+Implemented in the current foundation candidate, pending Human Acceptance:
 
 - Astro static site
 - native CSS
-- minimal JavaScript
-- GitHub Pages
-- GitHub Actions
-- no backend
 - no React / Next.js / Tailwind unless future repository evidence and explicit authority justify them
 
-This is planning authority, not permission to implement these items in this task.
+Still subject to future implementation authority:
+
+- minimal JavaScript, if needed
+- GitHub Pages deployment
+- GitHub Actions
+- no backend
 
 ## Development Rules
 
@@ -76,6 +85,6 @@ Follow canonical KC. Additionally:
 
 ## Next Bounded Task
 
-`Astro Foundation`
+`H Design System`
 
 Do not begin it automatically.
