@@ -3,38 +3,34 @@ import StatusBadge from './StatusBadge.astro';
 
 interface Props {
   name: string;
+  summary: string;
   description: string;
-  status: 'ACTIVE' | 'EXPERIMENTAL' | 'MAINTENANCE' | 'ARCHIVED';
+  status?: 'ACTIVE' | 'EXPERIMENTAL' | 'MAINTENANCE' | 'ARCHIVED';
   tags: string[];
-  repositoryHref: string;
-  learnMoreHref: string;
+  repositoryHref?: string;
+  learnMoreHref?: string;
 }
 
-const {
-  name,
-  description,
-  status,
-  tags,
-  repositoryHref,
-  learnMoreHref,
-} = Astro.props;
+const { name, summary, description, status, tags, repositoryHref, learnMoreHref } = Astro.props;
+const hasLinks = Boolean(repositoryHref || learnMoreHref);
 ---
 
-<article class="project-row">
+<article class:list={['project-row', { 'project-row--without-links': !hasLinks }]}>
   <div class="project-row__summary">
     <div class="project-row__heading">
       <h3>{name}</h3>
-      <StatusBadge variant={status} />
+      {status && <StatusBadge variant={status} />}
     </div>
-    <p>{description}</p>
-    <ul class="tag-list" aria-label="技術標籤">
+    <p class="project-row__primary-copy">{summary}</p>
+    <p class="project-row__supporting-copy">{description}</p>
+    <ul class="tag-list" aria-label={`${name} 技術標籤`}>
       {tags.map((tag) => <li>{tag}</li>)}
     </ul>
   </div>
-  <div class="project-row__links" aria-label={`${name} 連結`}>
-    <a href={repositoryHref}>Repository <span aria-hidden="true">↗</span></a>
-    <a href={learnMoreHref}>
-      Learn More <span class="link-arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
+  {hasLinks && (
+    <div class="project-row__links" aria-label={`${name} 連結`}>
+      {repositoryHref && <a href={repositoryHref}>原始碼 <span aria-hidden="true">↗</span></a>}
+      {learnMoreHref && <a href={learnMoreHref}>了解更多 <span class="link-arrow" aria-hidden="true">→</span></a>}
+    </div>
+  )}
 </article>

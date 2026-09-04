@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="找不到頁面 — easonblue960108-collab"
+  description="要求的頁面不存在；可回到首頁或專案列表繼續瀏覽。"
+  path="/404.html"
+  bodyClass="error-page"
+  noindex={true}
+>
+  <section class="error-state" aria-labelledby="error-title">
+    <p class="error-state__code">404 / NOT FOUND</p>
+    <h1 id="error-title">這個路徑沒有對應頁面。</h1>
+    <p>網址可能已變更或輸入有誤。你可以回到首頁，或直接前往目前的專案列表。</p>
+    <div class="hero__actions" aria-label="錯誤頁面操作">
+      <a class="action-link action-link--primary" href="/">回到首頁 <span class="link-arrow" aria-hidden="true">→</span></a>
+      <a class="action-link action-link--quiet" href="/#current-work">查看專案 <span class="link-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>

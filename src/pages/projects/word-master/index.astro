@@ -1,0 +1,70 @@
+---
+import SectionHeader from '../../../components/SectionHeader.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const principles = [
+  { title: 'Structured', copy: '以可辨識的文件結構與明確處理階段組織工作，減少隱含假設。' },
+  { title: 'Conservative', copy: '修改範圍保持有限；面對無法可靠判定的文件事實時，不以猜測補足。' },
+  { title: 'Verifiable', copy: '處理結果需要可檢查的輸出與聚焦驗證，讓完成判定有具體依據。' },
+];
+---
+
+<BaseLayout
+  title="Word Master — 結構化 DOCX 文件處理"
+  description="Word Master 是聚焦文件與 Microsoft Word / DOCX 處理的專案，重視結構化、保守且可驗證的文件工作流。"
+  path="/projects/word-master/"
+  bodyClass="project-page"
+>
+  <article class="project-detail">
+    <header class="project-hero">
+      <nav class="breadcrumb" aria-label="麵包屑">
+        <a href="/">首頁</a><span aria-hidden="true">/</span><span>專案</span>
+      </nav>
+      <p class="project-hero__eyebrow">PROJECT / WORD MASTER</p>
+      <h1>Word Master</h1>
+      <p class="project-hero__lede">Document and Microsoft Word / DOCX processing project.</p>
+      <p class="project-hero__summary">聚焦結構化、保守且可驗證的文件工作流，讓文件處理的輸入、變更與結果更容易檢查。</p>
+      <div class="hero__actions" aria-label="Word Master 頁面操作">
+        <a class="action-link action-link--primary" href="https://github.com/easonblue960108-collab/word-master">查看公開原始碼 <span aria-hidden="true">↗</span></a>
+        <a class="action-link action-link--quiet" href="/#current-work">回到專案列表 <span class="link-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <section aria-labelledby="word-master-purpose-title">
+      <SectionHeader number="01" title="Project Focus" id="word-master-purpose-title" />
+      <div class="detail-copy">
+        <p>Word Master 處理文件與 Microsoft Word / DOCX 工作，重點在於讓文件流程具有清楚結構、有限變更範圍與可驗證結果。</p>
+        <p>面對文件格式與結構中的不確定資訊，工作流優先保留證據與界線，再依可觀察結果決定後續處理。</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="word-master-principles-title">
+      <SectionHeader number="02" title="Processing Principles" id="word-master-principles-title" />
+      <div class="project-pillars">
+        {principles.map((principle, index) => (
+          <article class="project-pillar">
+            <span aria-hidden="true">0{index + 1}</span>
+            <h3>{principle.title}</h3>
+            <p>{principle.copy}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="word-master-repository-title">
+      <SectionHeader number="03" title="Public Repository" id="word-master-repository-title" />
+      <div class="repository-callout">
+        <div>
+          <h3>easonblue960108-collab/word-master</h3>
+          <p>公開 repository 是本頁唯一列出的 Word Master 外部目的地。</p>
+        </div>
+        <a class="action-link action-link--primary" href="https://github.com/easonblue960108-collab/word-master">開啟 GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <aside class="project-boundary" aria-labelledby="word-master-boundary-title">
+      <p class="project-boundary__label" id="word-master-boundary-title">SCOPE NOTE</p>
+      <p>目前公開介紹聚焦文件與 Microsoft Word / DOCX processing workflow，以及結構化、保守、可驗證的處理原則。</p>
+    </aside>
+  </article>
+</BaseLayout>

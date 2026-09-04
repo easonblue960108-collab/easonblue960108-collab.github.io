@@ -1,0 +1,31 @@
+---
+import PageHead from '../components/PageHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  bodyClass?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, bodyClass, noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <PageHead title={title} description={description} path={path} noindex={noindex} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+    <SiteHeader />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

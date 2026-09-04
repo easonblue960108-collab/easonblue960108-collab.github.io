@@ -3,121 +3,102 @@ import GitBranch from '../components/GitBranch.astro';
 import PrincipleRow from '../components/PrincipleRow.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import StatusBadge from '../components/StatusBadge.astro';
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-const colors = [
-  { name: 'BACKGROUND', value: 'var(--color-bg)' },
-  { name: 'SURFACE', value: 'var(--color-surface-raised)' },
-  { name: 'TEXT', value: 'var(--color-text)' },
-  { name: 'ACCENT', value: 'var(--color-accent)' },
+const principles = [
+  { number: '01', principle: 'Smallest sufficient context', explanation: '只提供目前決策與任務真正需要的 context，避免不必要的全域資訊干擾執行。' },
+  { number: '02', principle: 'Git-state-first', explanation: '行動前先確認 repository、branch、working tree 與實際 Git state。' },
+  { number: '03', principle: 'Evidence before claims', explanation: '在宣稱完成、修正或通過之前，先取得可檢查的 evidence。' },
+  { number: '04', principle: 'Focused validation', explanation: '先驗證實際變更與受影響範圍，再依風險決定是否擴大驗證。' },
+  { number: '05', principle: 'Fail closed', explanation: '必要條件、證據或驗證不足時停止，不把假設當成通過。' },
+  { number: '06', principle: 'Human acceptance before delivery', explanation: '技術驗證不等於正式交付；需要時仍由 Human Acceptance 決定是否接受。' },
+];
+
+const toolGroups = [
+  { category: 'Web', tools: ['Astro', 'Native CSS'] },
+  { category: 'Engineering', tools: ['Git', 'GitHub', 'Codex'] },
+  { category: 'Document Work', tools: ['Python', 'Microsoft Word'] },
 ];
 ---
 
-<!doctype html>
-<html lang="zh-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta
-      name="description"
-      content="H — Engineer's Workbench / Open Source Lab 設計系統預覽。"
-    />
-    <title>H Design System Preview</title>
-  </head>
-  <body>
-    <main>
-      <header class="preview-intro">
-        <p class="preview-kicker">H / Design System Preview</p>
-        <h1>Engineer’s Workbench</h1>
-        <p class="preview-lede">
-          安靜、技術導向且以內容為核心的視覺基礎。此頁僅用於檢視設計語言，不是正式首頁。
-        </p>
+<BaseLayout
+  title="easonblue960108-collab — 開發者與專案"
+  description="easonblue960108-collab 的個人開發網站，介紹 KaiCore、Word Master 與重視證據的開發原則。"
+  path="/"
+>
+      <header class="hero" id="top">
+        <div class="hero__content">
+          <p class="hero__eyebrow">whoami</p>
+          <h1>Developer building practical tools and engineering workflows.</h1>
+          <p class="hero__lede">專注於實際專案、清楚邊界與可驗證的開發流程。</p>
+          <div class="hero__actions" aria-label="主要操作">
+            <a class="action-link action-link--primary" href="#current-work">查看專案 <span class="link-arrow" aria-hidden="true">→</span></a>
+            <a class="action-link action-link--quiet" href="https://github.com/easonblue960108-collab">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
         <GitBranch />
       </header>
 
-      <section aria-labelledby="foundation-title">
-        <SectionHeader number="01" title="Visual Foundation" id="foundation-title" />
-        <span class="preview-label">TEMPORARY / DESIGN-SYSTEM EVALUATION ONLY</span>
-
-        <div class="token-grid" aria-label="顏色 tokens 預覽">
-          {colors.map((color) => (
-            <div class="token-swatch">
-              <div
-                class="token-swatch__color"
-                style={`--swatch-color: ${color.value}`}
-                aria-hidden="true"
-              ></div>
-              <span class="token-swatch__name">{color.name}</span>
-            </div>
-          ))}
-        </div>
-
-        <div class="type-samples">
-          <div class="type-sample">
-            <span class="type-sample__meta">SYSTEM UI / DISPLAY</span>
-            <p class="type-sample__display">為工程工作留下清楚的脈絡。</p>
-            <p class="type-sample__body">
-              正文使用系統字體，維持跨平台可讀性；欄寬與節奏適合較長的技術說明。
-            </p>
-          </div>
-          <div class="type-sample">
-            <span class="type-sample__meta">UI MONOSPACE / METADATA</span>
-            <p class="type-sample__mono">main / build / inspect / iterate</p>
-            <p class="preview-note">技術標記使用 monospace，但不模擬完整終端機。</p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="projects-title">
-        <SectionHeader number="02" title="Repository Primitives" id="projects-title" />
-        <div class="badge-preview" aria-label="狀態樣式預覽">
-          <StatusBadge variant="ACTIVE" />
-          <StatusBadge variant="EXPERIMENTAL" />
-          <StatusBadge variant="MAINTENANCE" />
-          <StatusBadge variant="ARCHIVED" />
-        </div>
-
+      <section id="current-work" aria-labelledby="current-work-title">
+        <SectionHeader number="01" title="Current Work" id="current-work-title" />
         <div class="project-list">
           <ProjectRow
-            name="DESIGN-SYSTEM-PREVIEW"
-            description="暫時性的工程紀錄，用於檢查 ProjectRow 的資訊階層、換行與互動；不代表真實專案狀態。"
+            name="KaiCore"
+            summary="AI-assisted software development governance and workflow framework."
+            description="著重清楚任務邊界、最小充分 context、Git state、驗證證據與 Human Acceptance 的開發治理工作流。"
+            tags={['Git-state-first', 'HANDOFF-first', 'Focused Validation', 'Fail Closed']}
+            learnMoreHref="/projects/kaicore/"
+          />
+          <ProjectRow
+            name="Word Master"
+            summary="Document and Microsoft Word processing project focused on structured and conservative document workflows."
+            description="文件與 Microsoft Word 處理專案，著重結構化、保守且可驗證的文件處理流程。"
             status="EXPERIMENTAL"
-            tags={['Astro', 'Native CSS', 'Preview data']}
-            repositoryHref="#preview-boundary"
-            learnMoreHref="#preview-boundary"
+            tags={['Document Processing', 'Microsoft Word', 'Small Paper', 'Workflow']}
+            repositoryHref="https://github.com/easonblue960108-collab/word-master"
+            learnMoreHref="/projects/word-master/"
           />
         </div>
       </section>
 
-      <section aria-labelledby="principles-title">
-        <SectionHeader number="03" title="Principle Rows" id="principles-title" />
+      <section id="principles" aria-labelledby="principles-title">
+        <SectionHeader number="02" title="Development Principles" id="principles-title" />
         <div class="principle-list">
-          <PrincipleRow
-            number="01"
-            principle="PRINCIPLE PREVIEW A"
-            explanation="暫時說明文字，用於驗證桌面三欄與行動版堆疊；不是已發布的個人主張。"
-          />
-          <PrincipleRow
-            number="02"
-            principle="PRINCIPLE PREVIEW B"
-            explanation="以 divider 和留白建立層級，不使用浮動卡片或大型陰影。"
-          />
+          {principles.map((principle) => <PrincipleRow {...principle} />)}
         </div>
       </section>
 
-      <section id="preview-boundary" aria-labelledby="interaction-title">
-        <SectionHeader number="04" title="Interaction & Branch" id="interaction-title" />
-        <div class="interaction-preview">
-          <div class="action-group" aria-label="連結樣式預覽">
-            <a class="action-link" href="#foundation-title">
-              Primary Link <span class="link-arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="action-link action-link--quiet" href="#projects-title">Quiet Link</a>
-          </div>
-          <GitBranch branch="preview" state="static metadata" reveal={false} />
+      <section id="about" class="compact-section" aria-labelledby="about-title">
+        <SectionHeader number="03" title="About" id="about-title" />
+        <div class="about-copy">
+          <p>目前主要投入個人軟體專案，以及 AI-assisted development workflow 的實際探索，包括 KaiCore 與 Word Master。</p>
+          <p>開發時重視清楚 scope、可觀察的 repository state、必要且充分的 context，以及以 evidence 支持完成判定。</p>
         </div>
       </section>
-    </main>
-  </body>
-</html>
+
+      <section id="tools" class="compact-section" aria-labelledby="tools-title">
+        <SectionHeader number="04" title={'Tech & Tools'} id="tools-title" />
+        <div class="tools-content">
+          <p class="section-intro">目前活躍專案中出現的工具與技術記錄；這不是完整技能清單或熟練度評分。</p>
+          <div class="tool-records">
+            {toolGroups.map((group) => (
+              <article class="tool-record">
+                <h3>{group.category}</h3>
+                <ul>{group.tools.map((tool) => <li>{tool}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="connect" class="connect-section" aria-labelledby="connect-title">
+        <SectionHeader number="05" title="Connect" id="connect-title" />
+        <div class="connect-record">
+          <div>
+            <h3>GitHub</h3>
+            <p>可在 GitHub 查看公開專案、原始碼與持續進行中的工作。</p>
+          </div>
+          <a class="action-link action-link--primary" href="https://github.com/easonblue960108-collab">前往 GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+</BaseLayout>

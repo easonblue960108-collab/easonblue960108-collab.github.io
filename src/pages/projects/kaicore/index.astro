@@ -1,0 +1,80 @@
+---
+import SectionHeader from '../../../components/SectionHeader.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const practices = [
+  { title: '清楚任務邊界', copy: '先界定目標、成功條件、必要證據、允許與禁止範圍，以及必須停止的條件。' },
+  { title: '最小充分 Context', copy: '從當前任務與直接相依資訊開始，只在存在實質未解問題時才逐步擴大範圍。' },
+  { title: 'Git-state-first / HANDOFF-first', copy: '先觀察實際 repository state，再以 HANDOFF 理解已接受狀態與下一個安全續作點。' },
+  { title: '證據先於宣稱', copy: '以聚焦驗證支持完成判定，不把實作成功、技術完成與交付混為同一件事。' },
+  { title: 'Fail closed', copy: '遇到重要權限、狀態或證據不明時停止，保留現況並明確回報阻塞。' },
+  { title: 'Human Acceptance 分離', copy: '技術驗證不會自動構成人類接受、commit、push、部署或交付授權。' },
+];
+
+const workflow = [
+  { label: 'Observe', copy: '確認 repository、branch、HEAD、working tree 與目前交接狀態。' },
+  { label: 'Bound', copy: '固定單一任務類型、最小 context、授權範圍與完成條件。' },
+  { label: 'Execute', copy: '在界線內進行可追蹤、有限次數的實作或驗證。' },
+  { label: 'Verify & hand off', copy: '留下可檢查證據，清楚分隔技術結果與下一個人類決策。' },
+];
+---
+
+<BaseLayout
+  title="KaiCore — AI 輔助開發治理框架"
+  description="KaiCore 是 AI-assisted software development governance and workflow framework，強調清楚任務邊界、最小充分 context、Git-state-first 與證據導向驗證。"
+  path="/projects/kaicore/"
+  bodyClass="project-page"
+>
+  <article class="project-detail">
+    <header class="project-hero">
+      <nav class="breadcrumb" aria-label="麵包屑">
+        <a href="/">首頁</a><span aria-hidden="true">/</span><span>專案</span>
+      </nav>
+      <p class="project-hero__eyebrow">PROJECT / KAICORE</p>
+      <h1>KaiCore</h1>
+      <p class="project-hero__lede">AI-assisted software development governance and workflow framework.</p>
+      <p class="project-hero__summary">讓開發工作從授權範圍、實際 Git 狀態與可驗證證據出發，維持清楚、有限且可交接的執行流程。</p>
+      <div class="hero__actions" aria-label="KaiCore 頁面操作">
+        <a class="action-link action-link--primary" href="/#current-work">回到專案列表 <span class="link-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <section aria-labelledby="kaicore-purpose-title">
+      <SectionHeader number="01" title="Purpose" id="kaicore-purpose-title" />
+      <div class="detail-copy">
+        <p>KaiCore 關注的是 AI 輔助軟體開發如何被治理：每次工作都應有明確目標、可觀察成功條件、授權邊界與驗證方法。</p>
+        <p>它把實際 repository state、專案交接狀態與當前任務授權分開處理，避免把歷史摘要、工具能力或技術通過誤認為新的執行權限。</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="kaicore-practices-title">
+      <SectionHeader number="02" title="Core Practices" id="kaicore-practices-title" />
+      <div class="detail-records">
+        {practices.map((practice, index) => (
+          <article class="detail-record">
+            <span class="detail-record__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{practice.title}</h3>
+            <p>{practice.copy}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="kaicore-workflow-title">
+      <SectionHeader number="03" title="Bounded Workflow" id="kaicore-workflow-title" />
+      <ol class="workflow-list">
+        {workflow.map((step, index) => (
+          <li>
+            <span class="workflow-list__number" aria-hidden="true">{index + 1}</span>
+            <div><h3>{step.label}</h3><p>{step.copy}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <aside class="project-boundary" aria-labelledby="kaicore-boundary-title">
+      <p class="project-boundary__label" id="kaicore-boundary-title">POSITIONING NOTE</p>
+      <p>KaiCore 目前定位為 AI 輔助開發的方法論與工作流框架；本頁內容聚焦其治理原則與 bounded execution。</p>
+    </aside>
+  </article>
+</BaseLayout>

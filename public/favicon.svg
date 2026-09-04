@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="easonblue960108-collab">
+  <rect width="64" height="64" rx="6" fill="#071014"/>
+  <path d="M16 17v30M16 32h18M34 20v24M34 32h14" fill="none" stroke="#79d2cc" stroke-width="5" stroke-linecap="square"/>
+  <circle cx="16" cy="17" r="4" fill="#071014" stroke="#79d2cc" stroke-width="3"/>
+  <circle cx="48" cy="32" r="4" fill="#071014" stroke="#79d2cc" stroke-width="3"/>
+  <circle cx="34" cy="44" r="4" fill="#071014" stroke="#79d2cc" stroke-width="3"/>
+</svg>
