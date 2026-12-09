@@ -6,33 +6,33 @@ import SectionHeader from '../components/SectionHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const principles = [
-  { number: '01', principle: 'Smallest sufficient context', explanation: '只提供目前決策與任務真正需要的 context，避免不必要的全域資訊干擾執行。' },
-  { number: '02', principle: 'Git-state-first', explanation: '行動前先確認 repository、branch、working tree 與實際 Git state。' },
-  { number: '03', principle: 'Evidence before claims', explanation: '在宣稱完成、修正或通過之前，先取得可檢查的 evidence。' },
-  { number: '04', principle: 'Focused validation', explanation: '先驗證實際變更與受影響範圍，再依風險決定是否擴大驗證。' },
-  { number: '05', principle: 'Fail closed', explanation: '必要條件、證據或驗證不足時停止，不把假設當成通過。' },
-  { number: '06', principle: 'Human acceptance before delivery', explanation: '技術驗證不等於正式交付；需要時仍由 Human Acceptance 決定是否接受。' },
+  { number: '01', principle: '只給剛好的上下文', explanation: '只提供當下決策真正需要的資訊，不讓多餘的背景雜訊干擾執行。' },
+  { number: '02', principle: '先看狀態再動手', explanation: '修改前先確認 repository、分支與目前檔案狀態，不在盲區裡寫扣。' },
+  { number: '03', principle: '用證據說話', explanation: '宣稱修好或完成之前，先拿到可重現的測試結果或實際輸出。' },
+  { number: '04', principle: '小步驗證，隔離風險', explanation: '改動先在獨立分支或測試環境跑通，確認沒問題再合併上線。' },
+  { number: '05', principle: '條件不足就停', explanation: '缺少必要條件或驗證失敗時直接停手回報，不把猜測當成通過。' },
+  { number: '06', principle: '工具只是輔助', explanation: '自動化與 AI 負責跑流程與寫初稿，最終的判斷與驗收仍由人拍板。' },
 ];
 
 const toolGroups = [
-  { category: 'Web', tools: ['Astro', 'Native CSS'] },
-  { category: 'Engineering', tools: ['Git', 'GitHub', 'Codex'] },
-  { category: 'Document Work', tools: ['Python', 'Microsoft Word'] },
+  { category: 'Web & 介面', tools: ['Astro', 'Native CSS', 'Node.js'] },
+  { category: '自動化與工程', tools: ['Edge CDP', 'Git', 'GitHub', 'PowerShell'] },
+  { category: '文件與 AI 協作', tools: ['Python', 'Humanizer-zh-TW', 'Archify', 'Claude / Codex / Gemini'] },
 ];
 ---
 
 <BaseLayout
-  title="easonblue960108-collab — 開發者與專案"
-  description="easonblue960108-collab 的個人開發網站，介紹 KaiCore、Word Master 與重視證據的開發原則。"
+  title="easonblue960108-collab — 開發者與自動化工具"
+  description="easonblue960108-collab 的個人網站，記錄實用工具、自動化工作流與開發筆記。"
   path="/"
 >
       <header class="hero" id="top">
         <div class="hero__content">
           <p class="hero__eyebrow">whoami</p>
-          <h1>Developer building practical tools and engineering workflows.</h1>
-          <p class="hero__lede">專注於實際專案、清楚邊界與可驗證的開發流程。</p>
+          <h1>寫實用的工具，把重複的事交給自動化。</h1>
+          <p class="hero__lede">專注在文字處理、PDF 增強與日常自動化工作流，做真正會拿來用的東西。</p>
           <div class="hero__actions" aria-label="主要操作">
-            <a class="action-link action-link--primary" href="#current-work">查看專案 <span class="link-arrow" aria-hidden="true">→</span></a>
+            <a class="action-link action-link--primary" href="#current-work">查看作品 <span class="link-arrow" aria-hidden="true">→</span></a>
             <a class="action-link action-link--quiet" href="https://github.com/easonblue960108-collab">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -40,21 +40,43 @@ const toolGroups = [
       </header>
 
       <section id="current-work" aria-labelledby="current-work-title">
-        <SectionHeader number="01" title="Current Work" id="current-work-title" />
+        <SectionHeader number="01" title="精選專案" id="current-work-title" />
         <div class="project-list">
           <ProjectRow
+            name="Humanizer-zh-TW"
+            summary="繁體中文去 AI 化潤飾工具，讓機器產出的文字回到自然口吻。"
+            description="針對中文文章、評論與文件，刪去空話、重複與公式化表達，同時保留原本的事實與語氣。"
+            status="ACTIVE"
+            tags={['繁體中文', '文字潤飾', '去 AI 味', 'CLI / Skill']}
+          />
+          <ProjectRow
+            name="Archify"
+            summary="PDF 增強與結構化整理工具，改善掃描檔與舊文件的閱讀體驗。"
+            description="針對模糊或排版雜亂的 PDF 進行去噪、清晰化與結構整理，讓文件更容易歸檔與檢索。"
+            status="ACTIVE"
+            tags={['Python', 'PDF 處理', '影像增強', '文件歸檔']}
+          />
+          <ProjectRow
+            name="Threads × Shopee Autopilot"
+            summary="結合選品雷達、自動產稿與無頭瀏覽器排程的每日導購工作流。"
+            description="透過背景 Edge CDP 自動執行選品、文案生成、排程發文與分潤成效追蹤，減少重複手動操作。"
+            status="ACTIVE"
+            tags={['Node.js', 'Edge CDP', 'Python', '自動化排程']}
+          />
+          <ProjectRow
             name="KaiCore"
-            summary="AI-assisted software development governance and workflow framework."
-            description="著重清楚任務邊界、最小充分 context、Git state、驗證證據與 Human Acceptance 的開發治理工作流。"
-            tags={['Git-state-first', 'HANDOFF-first', 'Focused Validation', 'Fail Closed']}
+            summary="早期探索 AI 輔助開發治理與交接流程的實驗框架。"
+            description="建立任務邊界、Git 狀態檢查與交接文件規範，作為後續多模型協作流程的基礎。"
+            status="ARCHIVED"
+            tags={['Git-state-first', 'HANDOFF', 'Workflow']}
             learnMoreHref="/projects/kaicore/"
           />
           <ProjectRow
             name="Word Master"
-            summary="Document and Microsoft Word processing project focused on structured and conservative document workflows."
-            description="文件與 Microsoft Word 處理專案，著重結構化、保守且可驗證的文件處理流程。"
-            status="EXPERIMENTAL"
-            tags={['Document Processing', 'Microsoft Word', 'Small Paper', 'Workflow']}
+            summary="結構化的 Microsoft Word 文件處理實驗專案。"
+            description="探索以程式化、保守且可驗證的方式處理 Word 文件排版與內容更新。"
+            status="ARCHIVED"
+            tags={['Document Processing', 'Microsoft Word', 'Python']}
             repositoryHref="https://github.com/easonblue960108-collab/word-master"
             learnMoreHref="/projects/word-master/"
           />
@@ -62,24 +84,24 @@ const toolGroups = [
       </section>
 
       <section id="principles" aria-labelledby="principles-title">
-        <SectionHeader number="02" title="Development Principles" id="principles-title" />
+        <SectionHeader number="02" title="開發原則" id="principles-title" />
         <div class="principle-list">
           {principles.map((principle) => <PrincipleRow {...principle} />)}
         </div>
       </section>
 
       <section id="about" class="compact-section" aria-labelledby="about-title">
-        <SectionHeader number="03" title="About" id="about-title" />
+        <SectionHeader number="03" title="關於" id="about-title" />
         <div class="about-copy">
-          <p>目前主要投入個人軟體專案，以及 AI-assisted development workflow 的實際探索，包括 KaiCore 與 Word Master。</p>
-          <p>開發時重視清楚 scope、可觀察的 repository state、必要且充分的 context，以及以 evidence 支持完成判定。</p>
+          <p>平時主要在折騰各種能省時間的小工具與自動化腳本，從文字去 AI 化、PDF 增強到社群排程發文都有涉獵。</p>
+          <p>比起寫一堆複雜但用不到的架構，我更在意東西做出來之後能不能穩定跑、好不好維護，以及是不是真的解決了眼前的問題。</p>
         </div>
       </section>
 
       <section id="tools" class="compact-section" aria-labelledby="tools-title">
-        <SectionHeader number="04" title={'Tech & Tools'} id="tools-title" />
+        <SectionHeader number="04" title="常用工具" id="tools-title" />
         <div class="tools-content">
-          <p class="section-intro">目前活躍專案中出現的工具與技術記錄；這不是完整技能清單或熟練度評分。</p>
+          <p class="section-intro">目前實際在專案中搭配使用的技術與工具清單。</p>
           <div class="tool-records">
             {toolGroups.map((group) => (
               <article class="tool-record">
@@ -92,11 +114,11 @@ const toolGroups = [
       </section>
 
       <section id="connect" class="connect-section" aria-labelledby="connect-title">
-        <SectionHeader number="05" title="Connect" id="connect-title" />
+        <SectionHeader number="05" title="聯絡與原始碼" id="connect-title" />
         <div class="connect-record">
           <div>
             <h3>GitHub</h3>
-            <p>可在 GitHub 查看公開專案、原始碼與持續進行中的工作。</p>
+            <p>公開專案、原始碼與近期更新都放在 GitHub 上。</p>
           </div>
           <a class="action-link action-link--primary" href="https://github.com/easonblue960108-collab">前往 GitHub <span aria-hidden="true">↗</span></a>
         </div>
